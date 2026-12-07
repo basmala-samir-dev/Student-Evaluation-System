@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام تقييم الطلاب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <strong>Student<span>Space</span></strong>
+          <small>نظام تقييم الطلاب</small>
+        </div>
+      </div>
+
+      <div class="side-label">القائمة الرئيسية</div>
+
+      <nav class="side-nav">
+        <a href="#dashboard" class="nav-link active" data-section="dashboard">
+          <span>▦</span> لوحة التحكم
+        </a>
+        <a href="#students" class="nav-link" data-section="students">
+          <span>♙</span> الطلاب
+        </a>
+        <a href="#student-form" class="nav-link" data-section="student-form">
+          <span>＋</span> إضافة طالب
+        </a>
+      </nav>
+
+      <div class="sidebar-note">
+        <div class="note-icon">✓</div>
+        <strong>متابعة أسهل</strong>
+        <p>كل تقييمات طلابك ونتائجهم في مكان واحد.</p>
+      </div>
+
+      <div class="sidebar-bottom">
+        إدارة وتقييم الطلاب <span>•</span> 2026
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+
+        <div>
+          <p class="eyebrow">مرحباً بك</p>
+          <h1>لوحة متابعة الطلاب</h1>
+        </div>
+
+        <button class="theme-btn" id="themeBtn" type="button">
+          <span id="themeIcon">☾</span>
+          <span id="themeText">الوضع الداكن</span>
+        </button>
+      </header>
+
+      <!--Dashboard-->
+      <section id="dashboard" class="page-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">نظرة عامة</p>
+            <h2>ملخص الأداء</h2>
+          </div>
+          <span class="today-label" id="todayLabel"></span>
+        </div>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-icon green">♙</div>
+            <div>
+              <p>إجمالي الطلاب</p>
+              <strong id="totalStudents">0</strong>
+              <small>طالب مسجل</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon blue">▤</div>
+            <div>
+              <p>متوسط الدرجات</p>
+              <strong id="averageScore">0%</strong>
+              <small>من 100 درجة</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon orange">↗</div>
+            <div>
+              <p>أعلى درجة</p>
+              <strong id="highestScore">0</strong>
+              <small>درجة نهاية الكورس</small>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon purple">✓</div>
+            <div>
+              <p>إجمالي الغياب</p>
+              <strong id="totalAbsence">0</strong>
+              <small>يوم غياب</small>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>توزيع التقديرات</h3>
+                <p>مستوى الطلاب حسب درجة نهاية الكورس</p>
+              </div>
+            </div>
+
+            <div class="chart-content">
+              <div class="donut-wrap">
+                <div class="donut" id="gradeDonut">
+                  <div class="donut-center">
+                    <strong id="donutTotal">0</strong>
+                    <span>طالب</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grade-legend" id="gradeLegend"></div>
+            </div>
+          </article>
+
+          <article class="panel top-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>أفضل 3 طلاب</h3>
+                <p>حسب درجة نهاية الكورس</p>
+              </div>
+              <span class="trophy">♛</span>
+            </div>
+
+            <div id="topStudents" class="top-list">
+              <div class="empty-small">لا توجد نتائج حتى الآن</div>
+            </div>
+          </article>
+
+        </div>
+
+        <article class="panel summary-panel">
+          <div class="panel-heading">
+            <div>
+              <h3>ملخص التقديرات</h3>
+              <p>عدد الطلاب في كل مستوى</p>
+            </div>
+          </div>
+
+          <div class="grade-summary" id="gradeSummary"></div>
+        </article>
+
+      </section>
+
+      <!--Add Student -->
+      <section id="student-form" class="page-section form-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">بيانات وتقييم</p>
+            <h2 id="formTitle">إضافة طالب جديد</h2>
+          </div>
+        </div>
+
+        <form id="studentForm" class="panel student-form">
+
+          <input type="hidden" id="editId">
+
+          <div class="form-grid">
+
+            <label>
+              اسم الطالب
+              <input id="name" required maxlength="80" placeholder="اكتب اسم الطالب">
+            </label>
+
+            <label>
+              رقم الطالب
+              <input id="studentId" required maxlength="30" placeholder="مثال: ST-001">
+            </label>
+
+            <label>
+              اسم الجروب
+              <input id="group" required maxlength="50" placeholder="اسم الجروب">
+            </label>
+
+            <label>
+              تاريخ الانضمام
+              <input id="joinDate" type="date" required>
+            </label>
+
+          </div>
+
+          <div class="form-divider">
+            <span>الحضور والغياب</span>
+          </div>
+
+          <div class="form-grid">
+
+            <label>
+              الالتزام بالحضور (%)
+              <input id="attendance" type="number" min="0" max="100" value="100" required>
+            </label>
+
+            <label>
+              عدد أيام الغياب
+              <input id="absence" type="number" min="0" value="0" required>
+            </label>
+
+          </div>
+
+          <div class="form-divider">
+            <span>تقييمات الطالب</span>
+            <small>أدخل الدرجة والدرجة النهائية لكل تقييم</small>
+          </div>
+
+          <div class="form-grid evaluation-grid">
+
+            <div class="score-field">
+              <span>تقييم التاسكات</span>
+              <div>
+                <input id="tasksScore" type="number" min="0" step="0.5" placeholder="الدرجة">
+                <b>/</b>
+                <input id="tasksTotal" type="number" min="0.5" step="0.5" placeholder="من">
+              </div>
+            </div>
+
+            <div class="score-field">
+              <span>تقييم الكويزات</span>
+              <div>
+                <input id="quizzesScore" type="number" min="0" step="0.5" placeholder="الدرجة">
+                <b>/</b>
+                <input id="quizzesTotal" type="number" min="0.5" step="0.5" placeholder="من">
+              </div>
+            </div>
+
+            <div class="score-field">
+              <span>تقييم المشاريع</span>
+              <div>
+                <input id="projectsScore" type="number" min="0" step="0.5" placeholder="الدرجة">
+                <b>/</b>
+                <input id="projectsTotal" type="number" min="0.5" step="0.5" placeholder="من">
+              </div>
+            </div>
+
+            <div class="score-field">
+              <span>تقييم المشروع النهائي</span>
+              <div>
+                <input id="finalProjectScore" type="number" min="0" step="0.5" placeholder="الدرجة">
+                <b>/</b>
+                <input id="finalProjectTotal" type="number" min="0.5" step="0.5" placeholder="من">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="form-divider">
+            <span>النقاط والنتيجة النهائية</span>
+          </div>
+
+          <div class="form-grid">
+
+            <label>
+              نقاط بونص
+              <input id="bonus" type="number" step="0.5" value="0">
+            </label>
+
+            <label>
+              نقاط مينص
+              <input id="minus" type="number" step="0.5" value="0">
+            </label>
+
+            <label>
+              مكافأة المشاريع الإضافية
+              <input id="extraBonus" type="number" step="0.5" value="0">
+            </label>
+
+            <label>
+              درجة نهاية الكورس (من 100)
+              <input id="finalScore" type="number" min="0" max="100" step="0.5" required placeholder="مثال: 85">
+            </label>
+
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-btn" type="submit" id="saveBtn">حفظ بيانات الطالب</button>
+            <button class="secondary-btn hidden" type="button" id="cancelEdit">إلغاء التعديل</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!--Students Table -->
+      <section id="students" class="page-section students-section">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">قاعدة البيانات</p>
+            <h2>قائمة الطلاب</h2>
+          </div>
+
+          <button class="secondary-btn" id="exportBtn">↓ تصدير Excel / CSV</button>
+        </div>
+
+        <div class="panel table-panel">
+
+          <div class="toolbar">
+            <input id="searchInput" class="search-input" type="search" placeholder="ابحث بالاسم أو الرقم أو الجروب...">
+
+            <select id="groupFilter">
+              <option value="">كل الجروبات</option>
+            </select>
+
+            <select id="gradeFilter">
+              <option value="">كل التقديرات</option>
+              <option>ممتاز</option>
+              <option>جيد جدًا</option>
+              <option>جيد</option>
+              <option>مقبول</option>
+              <option>يحتاج إلى تحسين</option>
+            </select>
+
+            <select id="sortFilter">
+              <option value="new">الأحدث أولاً</option>
+              <option value="high">الأعلى درجة</option>
+              <option value="low">الأقل درجة</option>
+            </select>
+
+            <button class="danger-outline" id="deleteAllBtn" type="button">حذف الكل</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم الطالب</th>
+                  <th>رقم الطالب</th>
+                  <th>الجروب</th>
+                  <th>الحضور</th>
+                  <th>الغياب</th>
+                  <th>الدرجة</th>
+                  <th>النسبة</th>
+                  <th>التقدير</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+
+              <tbody id="studentsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="table-footer">
+            <span id="resultsCount">0 طالب</span>
+            <span>يتم حفظ البيانات على هذا الجهاز تلقائياً</span>
+          </div>
+
+        </div>
+      </section>
+
+      <footer>
+        StudentSpace <span>•</span> نظام تقييم ومتابعة الطلاب
+      </footer>
+
+    </main>
+  </div>
+
+  <!--Student Details -->
+  <div class="modal hidden" id="detailsModal">
+    <div class="modal-card">
+
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">ملف الطالب</p>
+          <h2 id="detailsName">تفاصيل الطالب</h2>
+        </div>
+
+        <button class="icon-btn" id="closeModal" aria-label="إغلاق">×</button>
+      </div>
+
+      <div id="detailsContent" class="details-grid"></div>
+
+      <div class="modal-actions">
+        <button class="secondary-btn" id="printBtn">طباعة التقرير</button>
+        <button class="primary-btn" id="modalCloseBtn">إغلاق</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
